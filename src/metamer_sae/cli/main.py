@@ -109,6 +109,14 @@ def cmd_evaluate(a):
     d, _, c = run_evaluate(_cfg(a), a.run_root); print(d); print(c[["contrast", "mean_paired_difference", "wilcoxon_p_holm"]].to_string()); return 0
 
 
+def cmd_null_space(a):
+    from ..pipeline import run_nullspace
+    d = run_nullspace(_cfg(a), a.run_root, a.split)
+    for t in ("references", "summary", "contrasts", "shared_shift", "dominant_channel"):
+        print(f"\n{t}\n" + pd.read_csv(d / "tables" / f"{t}.csv").to_string(index=False))
+    print(d); return 0
+
+
 def cmd_parity(a):
     from ..evaluation.parity import check_parity
     from ..pipeline import build_representations, run_evaluate
@@ -224,6 +232,7 @@ def main(argv=None):
     s = add("extract", cmd_extract, help="observer activations"); s.add_argument("--target", choices=["natural", "feather", "all"], default="all"); s.add_argument("--batch-size", type=int, default=64)
     for n, fn in (("fit-pca", cmd_fit_pca), ("evaluate", cmd_evaluate), ("parity", cmd_parity)):
         s = add(n, fn); s.add_argument("--run-root", default="outputs/runs")
+    s = add("null-space", cmd_null_space, help="split source->metamer shifts by a natural-image class readout"); s.add_argument("--run-root", default="outputs/runs"); s.add_argument("--split", choices=["development", "primary_evaluation"], default="development")
     s = add("train-sae", cmd_train_sae, help="train a NEW TopK SAE run (never overwrites pilot checkpoints)"); s.add_argument("--run-root", default="outputs/runs"); s.add_argument("--seed", type=int, required=True); s.add_argument("--width", type=int); s.add_argument("--top-k", type=int)
     _add_matrix_commands(sub)
     a = p.parse_args(argv)
