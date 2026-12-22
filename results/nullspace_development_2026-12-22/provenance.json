@@ -1,0 +1,25 @@
+{
+  "run_id": "nullspace_development_20261222T102354Z",
+  "started_utc": "2026-12-22T10:23:54.784923+00:00",
+  "config_sha256": "e4de8e2ddfb12b4f10bb6f816479ae40dd26d7a9f37858cebe576f4ac2b97ea4",
+  "metamer_sae_commit": "df88e56f37fd5e94d44e850f950e172282b0eabe",
+  "feather_commit": "d9629b58ad43ce9a6bd74be951869cffbd8e8161",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "overcomplete": "not-installed",
+    "pillow": "13.0.0",
+    "pydantic": "2.14.4",
+    "matplotlib": "3.11.2"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+    "cuda_available": false
+  },
+  "split_sha256": "0765ecfb680704284c7c90ae7db3669a5ede2e4348f43b99bca9ef1206a5be98"
+}

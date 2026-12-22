@@ -58,3 +58,23 @@ def feature_mass_figure(mass: np.ndarray, base):
     m = np.sort(mass)[::-1]; fig, ax = plt.subplots(figsize=(4.5, 3))
     ax.plot(np.cumsum(m) / m.sum()); ax.set_xlabel("features ranked by activation mass"); ax.set_ylabel("cumulative mass share")
     _save(fig, base)
+
+
+def nullspace_figure(table: pd.DataFrame, references: pd.DataFrame, base):
+    """Left: potent and null length per source. Right: readout change per unit length against natural pairs."""
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6))
+    panels = [("null_l2", "null length (readout ignores)"), ("potent_l2", "potent length (readout uses)"),
+              ("readout_gain", "class-score change per unit length")]
+    for ax, (col, label) in zip(axes, panels):
+        w = table.pivot(index="stimulus_id", columns="metamer_condition", values=col)
+        for _, r in w.iterrows():
+            ax.plot([0, 1], [r["standard"], r["adversarial"]], color="0.8", lw=.7, zorder=1)
+        for x, c in enumerate(("standard", "adversarial")):
+            ax.scatter(np.full(len(w), x), w[c], s=14, color=COLORS[c], zorder=2)
+            ax.hlines(w[c].mean(), x - .2, x + .2, color="k", lw=1.5)
+        ax.set_xticks([0, 1], ["standard", "adversarial"]); ax.set_ylabel(label, fontsize=8); ax.set_ylim(bottom=0)
+    for (_, r), ls in zip(references.iterrows(), (":", "--", "-.")):
+        axes[2].axhline(r.readout_gain_mean, color="0.4", lw=1, ls=ls, label=r.reference.replace("_", " "))
+    axes[2].set_ylim(top=1.4 * axes[2].get_ylim()[1]); axes[2].legend(fontsize=6, loc="upper left")
+    fig.suptitle(f"Source-to-metamer shift split by a natural-image class readout (n={table.stimulus_id.nunique()} sources)", fontsize=8)
+    fig.tight_layout(); _save(fig, base)

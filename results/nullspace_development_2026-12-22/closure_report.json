@@ -1,0 +1,27 @@
+{
+  "run_id": "nullspace_development_20261222T102354Z",
+  "status": "complete",
+  "closed_utc": "2026-12-22T10:23:55.620250+00:00",
+  "summary": {
+    "split": "development",
+    "n_sources": 8,
+    "readout_C": 1.0,
+    "readout_rank": 9,
+    "readout_validation_accuracy": 0.9867515923566879,
+    "note": "Null/potent are relative to this natural-image class readout, not to human perception."
+  },
+  "artifact_sha256": {
+    "config.resolved.json": "5bb8bf4726e89dfa145df172b6fe96737f3907e867a8d247506a8e4c79be5edd",
+    "provenance.json": "91a3ae2bc0c19aac41b0f029074910fa4142a9e0ae94425626e737a661d1e4eb",
+    "tables/references.csv": "413623f7bb4d3ee1a1576fd8bafd94297eb06998d592ae06417d4d78b4866c23",
+    "tables/dominant_channel.csv": "63d14fd9647c4e67a0ae9cef421d9a1d45606db6116716e5c6206fa3df4c2c1f",
+    "tables/summary.csv": "b34501136930e39223b3f4fde9649efb03b9161d1940137818c963767a42d126",
+    "tables/readout_selection.csv": "4eabe9d894eba3de1e4bc29075046af543ecaf8246a8c613594af9be8e1a830b",
+    "tables/shift_split.csv": "4afb0209291c9199921d34fcc3fd7a842924b8f14fe122ae746d56527b0bbd55",
+    "tables/contrasts.csv": "38dcb3297efb9391f3f33921e7a7a28d85bc28ae10ca5c82d974a7a87db5adbf",
+    "tables/shared_shift.csv": "4de4e7b1973b72afad0e20efe74369848de86c8f35c214c7ed6467604d3c4e16",
+    "readout/readout.npz": "2896a5fee35c587e4a936d2abe583c1893e77e3f2ffe85d25c2ff9039e628f7c",
+    "figures/nullspace.pdf": "504226af8d1416b4bbe859f2d09324ac3f984bfc42a4bd6249d6cfc51c6390f2",
+    "figures/nullspace.png": "21682ce15da9f1d434b4e25bf6248451be1dd52f1eaa38547595abcdc932d96c"
+  }
+}

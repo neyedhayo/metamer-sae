@@ -16,3 +16,13 @@
 | `cohens_dz` | mean paired difference / SD of differences | sign follows `difference_definition` |
 
 SAE feature index *i* is meaningful only within one seed. Cross-seed comparisons require `features.analysis.match_dictionaries`.
+
+## Null-space tables (`metamer-sae null-space`)
+
+| Column | Meaning | Direction / unit |
+|---|---|---|
+| `potent_l2` / `null_l2` | length of the shift inside / outside the readout's class-discriminating subspace | raw activation units; squares add to `shift_l2`² |
+| `potent_energy_fraction` | `potent_l2² / shift_l2²` | compare with `references.csv`, never with 0 |
+| `logit_change_l2` | L2 change of the class-centred logits | higher = class scores move more |
+| `readout_gain` | `logit_change_l2 / shift_l2` | higher = more effect per unit of shift |
+| `shift_l2_without_channel` | raw L2 after dropping the channel of largest natural train variance | higher = farther from source |

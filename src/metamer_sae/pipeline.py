@@ -103,3 +103,38 @@ def run_evaluate(cfg: RunConfig, run_root: str) -> tuple[Path, pd.DataFrame, pd.
                "max_holm_p": float(contrasts.wilcoxon_p_holm.max()),
                "note": "Model-representation findings only; no human behaviour was loaded."})
     return run.dir, pair, contrasts
+
+
+def run_nullspace(cfg: RunConfig, run_root: str, split: str = "development", n_pairs: int = 5000) -> Path:
+    """Readout fit on natural train, C chosen on natural validation, then applied frozen to one Feather split.
+    Needs activations only (no PCA/SAE artifacts). Development is the default; reserve rows stay guarded."""
+    from .evaluation import nullspace as ns
+    root = Path(cfg.paths.natural_activations)
+    X, y = {}, {}
+    for s in ("train", "validation"):
+        X[s] = np.asarray(_load(root / s / "pooled_activations.npy"))
+        y[s] = pd.read_csv(root / s / "metadata.csv").class_wnid.to_numpy()
+        if len(X[s]) != len(y[s]):
+            raise ValueError(f"{s}: {len(X[s])} activation rows but {len(y[s])} labels")
+    pools = open_pools(cfg)
+    ids, acts = pools.rows(split)
+    readout = ns.fit_readout(X["train"], y["train"], X["validation"], y["validation"])
+    ev = cfg.evaluation
+    run = Run(run_root, f"nullspace_{split}", {**cfg.model_dump(), "nullspace": {"split": split, "n_pairs": n_pairs,
+              "Cs": list(ns.DEFAULT_CS)}}, extra={"split_sha256": split_hash(pools.ledger)})
+    table = ns.evaluate_nullspace(readout, ids, acts)
+    tabs = {"readout_selection": readout.selection, "shift_split": table,
+            "summary": ns.condition_summary(table, ev.bootstrap_resamples, ev.bootstrap_seed),
+            "contrasts": ns.nullspace_contrasts(table, ids, ev.bootstrap_resamples, ev.bootstrap_seed),
+            "shared_shift": ns.shared_shift_table(readout, acts),
+            "dominant_channel": ns.dominant_channel_table(X["train"], ids, acts),
+            "references": ns.reference_table(readout, X["validation"], y["validation"], n_pairs, ev.bootstrap_seed)}
+    for name, t in tabs.items():
+        t.to_csv(run.path("tables", f"{name}.csv"), index=False)
+    np.savez(run.path("readout", "readout.npz"), weights=readout.weights, intercept=readout.intercept,
+             classes=readout.classes.astype(str), basis=readout.basis)
+    figures.nullspace_figure(table, tabs["references"], run.path("figures", "nullspace"))
+    run.close({"split": split, "n_sources": len(ids), "readout_C": readout.C, "readout_rank": readout.rank,
+               "readout_validation_accuracy": float(readout.selection.validation_accuracy.max()),
+               "note": "Null/potent are relative to this natural-image class readout, not to human perception."})
+    return run.dir

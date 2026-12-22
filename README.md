@@ -67,7 +67,7 @@ Pilot environment: Python 3.12, PyTorch 2.11, TorchVision 0.26, Overcomplete 0.3
 | `src/metamer_sae/representations` | `Representation` interface; raw, PCA, Overcomplete TopK adapter; `tracks.py`: activation-space identity, track/dictionary-sharing guards, natural-only fit guard |
 | `src/metamer_sae/training` | TopK training with the pilot checkpoint policy |
 | `src/metamer_sae/features` | Density, mass/Gini, dead/rare features, decoder norms, Hungarian cross-seed matching |
-| `src/metamer_sae/evaluation` | Metrics, pilot paired evaluation, `matrix.py` (many conditions, natural-scale normalisation, cross-model matrix), pixel/SSIM/LPIPS + smoothness, recognition-model baselines, split-guarded pools, parity checks |
+| `src/metamer_sae/evaluation` | Metrics, pilot paired evaluation, `nullspace.py` ([null-space test](docs/NULL_SPACE_TEST.md)), `matrix.py` (many conditions, natural-scale normalisation, cross-model matrix), pixel/SSIM/LPIPS + smoothness, recognition-model baselines, split-guarded pools, parity checks |
 | `src/metamer_sae/statistics` | Pilot triplet bootstrap/Wilcoxon/d_z/Holm/17-contrast family, partial Spearman, split-half; `matrix.py`: source-level contrasts per declared family, exploratory/confirmatory labels, clustered bootstrap |
 | `src/metamer_sae/human` | Gated human-behaviour stage: inspect → link → validate → condition-level depth-controlled analysis |
 | `src/metamer_sae/reporting` | Coverage heatmap and evidence-based acceptance audit (scope §15) |
@@ -110,6 +110,7 @@ metamer-sae fit-pca          --config CFG                 # NEW run; natural tra
 metamer-sae train-sae        --config CFG --seed 123      # NEW run directory; never overwrites checkpoints
 metamer-sae evaluate         --config CFG                 # dev, then primary; tables, figures, closure report
 metamer-sae parity           --config CFG                 # evaluate + compare to the pilot reference
+metamer-sae null-space       --config CFG [--split primary_evaluation]   # null/potent split of each shift; default split: development
 ```
 
 Expanded study (audit before anything expensive; network where marked):
